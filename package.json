@@ -1,0 +1,146 @@
+{
+  "name": "branch-files",
+  "displayName": "Branch Files",
+  "description": "Shows files changed on current branch vs master/main with commit history",
+  "version": "0.0.13",
+  "engines": {
+    "vscode": "^1.60.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onView:branchFiles"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "views": {
+      "scm": [
+        {
+          "id": "branchFiles",
+          "name": "Branch Changes"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "branchFiles.refresh",
+        "title": "Refresh Branch Files",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "branchFiles.openFile",
+        "title": "Open File"
+      },
+      {
+        "command": "branchFiles.openFileAtCommit",
+        "title": "Open File at Commit",
+        "icon": "$(history)"
+      },
+      {
+        "command": "branchFiles.copySha",
+        "title": "Copy SHA"
+      },
+      {
+        "command": "branchFiles.copyCommitSha",
+        "title": "Copy SHA",
+        "icon": "$(copy)"
+      },
+      {
+        "command": "branchFiles.pullRebase",
+        "title": "Pull and Rebase",
+        "icon": "$(cloud-download)"
+      },
+      {
+        "command": "branchFiles.createPR",
+        "title": "Create PR",
+        "icon": "$(git-pull-request-create)"
+      },
+      {
+        "command": "branchFiles.openPR",
+        "title": "Open PR"
+      },
+      {
+        "command": "branchFiles.openFileAtRef",
+        "title": "Open File at Ref"
+      },
+      {
+        "command": "branchFiles.openFileOnGitHub",
+        "title": "Open File on GitHub"
+      },
+      {
+        "command": "branchFiles.copyRemoteSha",
+        "title": "Copy SHA",
+        "icon": "$(copy)"
+      },
+      {
+        "command": "branchFiles.openRemoteMasterOnGitHub",
+        "title": "Open on GitHub",
+        "icon": "$(github)"
+      },
+      {
+        "command": "branchFiles.pushChanges",
+        "title": "Push Changes",
+        "icon": "$(cloud-upload)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "branchFiles.refresh",
+          "when": "view == branchFiles",
+          "group": "navigation"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "branchFiles.openFileAtCommit",
+          "when": "view == branchFiles && viewItem == fileWithCommit",
+          "group": "inline"
+        },
+        {
+          "command": "branchFiles.copyCommitSha",
+          "when": "view == branchFiles && viewItem == commit",
+          "group": "inline"
+        },
+        {
+          "command": "branchFiles.copyCommitSha",
+          "when": "view == branchFiles && viewItem == commit"
+        },
+        {
+          "command": "branchFiles.copySha",
+          "when": "view == branchFiles && viewItem == localMaster",
+          "group": "inline"
+        },
+        {
+          "command": "branchFiles.copyRemoteSha",
+          "when": "view == branchFiles && viewItem == remoteMaster",
+          "group": "inline"
+        },
+        {
+          "command": "branchFiles.openRemoteMasterOnGitHub",
+          "when": "view == branchFiles && viewItem == remoteMaster",
+          "group": "inline"
+        },
+        {
+          "command": "branchFiles.pullRebase",
+          "when": "view == branchFiles && viewItem == remoteMaster",
+          "group": "inline"
+        },
+        {
+          "command": "branchFiles.createPR",
+          "when": "view == branchFiles && viewItem == prNone",
+          "group": "inline"
+        },
+        {
+          "command": "branchFiles.pushChanges",
+          "when": "view == branchFiles && viewItem == prExistsUnpushed",
+          "group": "inline"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "package": "vsce package"
+  }
+}

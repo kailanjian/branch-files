@@ -1,0 +1,27 @@
+# Node modules (if added in future)
+node_modules/
+
+# VSCode extension package
+*.vsix
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE files
+.vscode/
+.idea/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Temporary files
+*.tmp
+*.temp
+*~
+
+# Build artifacts (if added in future)
+out/
+dist/
+build/
